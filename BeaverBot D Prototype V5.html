@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeaverBot D · Parent App · V5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Shantell+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      background: #EEE7D8;
+      font-family: 'Nunito', -apple-system, system-ui, sans-serif;
+      color: #1A1A1A;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 20% 10%, #FFF3D6 0%, transparent 40%),
+        radial-gradient(circle at 80% 90%, #E0F9F9 0%, transparent 40%),
+        linear-gradient(180deg, #F5EFE0, #ECE3D0);
+    }
+    button { font-family: inherit; }
+    /* hide scrollbars in webkit */
+    *::-webkit-scrollbar { display: none; }
+
+    /* ------- Animations ------- */
+    @keyframes bivy-bob {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50%      { transform: translateY(-6px) rotate(1deg); }
+    }
+    @keyframes bivy-wave {
+      0%, 100% { transform: rotate(-3deg); }
+      50%      { transform: rotate(3deg); }
+    }
+    @keyframes bivy-cheer {
+      0%   { transform: scale(0.5) translateY(40px); opacity: 0; }
+      50%  { transform: scale(1.12) translateY(-8px); opacity: 1; }
+      75%  { transform: scale(0.96) translateY(2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    @keyframes bb-bob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+    @keyframes bb-pulse {
+      0%   { transform: scale(0.6); opacity: 0.8; }
+      100% { transform: scale(2.6); opacity: 0; }
+    }
+    @keyframes bb-fade-up {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bb-fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes bb-slide-up {
+      from { transform: translateY(20px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes bb-confetti {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(500px) rotate(720deg); opacity: 0; }
+    }
+
+    /* Layout */
+    .stage {
+      display: flex;
+      gap: 64px;
+      align-items: center;
+      transform-origin: center;
+    }
+    .side-label {
+      max-width: 280px;
+    }
+    .side-label .kicker {
+      font-family: 'Nunito';
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #1A9E9E;
+      margin-bottom: 8px;
+    }
+    .side-label h1 {
+      font-family: 'Nunito';
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin: 0 0 14px;
+      color: #1A1A1A;
+    }
+    .side-label .hand {
+      font-family: 'Shantell Sans';
+      color: #F5A020;
+      transform: rotate(-2deg);
+      display: inline-block;
+    }
+    .side-label p {
+      font-family: 'Nunito';
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #555B6E;
+      margin: 0 0 18px;
+    }
+    .flow-pills { display: flex; flex-direction: column; gap: 10px; }
+    .pill {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      font-family: 'Nunito'; font-weight: 700; font-size: 13px;
+      color: #1A1A1A;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.02), 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .pill .dot {
+      width: 8px; height: 8px; border-radius: 999px; background: #F5A020;
+    }
+    .corner-mark {
+      position: fixed; bottom: 18px; left: 22px;
+      font-family: 'Nunito'; font-weight: 700; font-size: 11px;
+      color: rgba(26,26,26,0.4);
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+
+    @media (max-width: 1100px) {
+      .stage { gap: 32px; }
+      .side-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <aside class="side-label">
+      <div class="kicker">BeaverBot D · Parent App · V5</div>
+      <h1>The drawing companion <span class="hand">your kid</span> will actually finish.</h1>
+      <p>V5 — birthday-precise age, sharper card hovers, parent profile editing, kid groups in Library.</p>
+      <div class="flow-pills">
+        <div class="pill"><span class="dot"></span> Onboard & pair your device</div>
+        <div class="pill"><span class="dot" style="background:#2ECFCF"></span> Discover age-tuned cards</div>
+        <div class="pill"><span class="dot" style="background:#3BAA72"></span> Link to a Card · burn flow</div>
+        <div class="pill"><span class="dot" style="background:#FF99C8"></span> Multi-kid · activity log</div>
+      </div>
+    </aside>
+    <div id="root"></div>
+  </div>
+  <div class="corner-mark">BeaverBot Brand · V5 · 2026</div>
+
+  <!-- React + Babel -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <!-- Tokens (plain JS) -->
+  <script src="src/tokens.jsx"></script>
+
+  <!-- iOS frame + components (JSX) -->
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="src/ui.jsx"></script>
+  <script type="text/babel" src="src/onboarding.jsx"></script>
+  <script type="text/babel" src="src/discover.jsx"></script>
+  <script type="text/babel" src="src/library.jsx"></script>
+  <script type="text/babel" src="src/me.jsx"></script>
+  <script type="text/babel" src="src/app.jsx"></script>
+
+  <script>
+    // Scale stage to fit viewport
+    function fitStage() {
+      const stage = document.getElementById('stage');
+      if (!stage) return;
+      const w = stage.scrollWidth;
+      const h = stage.scrollHeight;
+      const vw = window.innerWidth - 32;
+      const vh = window.innerHeight - 32;
+      const scale = Math.min(1, vw / w, vh / h);
+      stage.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitStage);
+    setTimeout(fitStage, 200);
+    setTimeout(fitStage, 800);
+  </script>
+</body>
+</html>
